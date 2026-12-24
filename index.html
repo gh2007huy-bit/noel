@@ -6,7 +6,37 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#05050a">
 <title>Cây Thông Neon</title>
-<script src="noi-dung.js"></script>
+<!-- =========================================================
+     PHẦN CHỈNH SỬA NỘI DUNG
+     Bạn chỉ cần sửa chữ trong dấu nháy ở phần này.
+     Muốn thêm lời chúc: thêm một dòng trong loiChuc / chucKhiMoQua.
+     ========================================================= -->
+<script>
+const NOI_DUNG = {
+  tenTab: "Cây Thông Neon",
+  chuLon: "Merry Christmas",
+  guiToi: "DEAR: TNTN",
+  tieuDe: "Giáng Sinh An Lành!",
+
+  loiChuc: [
+    "Mong mùa đông này, yêu thương và may mắn luôn bên bạn,",
+    "Dù tương lai có ra sao, chỉ cần bình an là đủ.",
+    "Chúc bạn luôn mỉm cười, có một mùa đông thật ấm áp."
+  ],
+
+  // Những câu hiện ra khi bạn bấm vào hộp quà:
+  chucKhiMoQua: [
+    "Chúc bạn một mùa Giáng Sinh thật ấm áp bên người thương ✨",
+    "Mong mọi điều ước của bạn sẽ thành hiện thực 🎄",
+    "Bình an và hạnh phúc luôn ở bên bạn 💖",
+    "Một mùa Noel như ý ❄️"
+  ],
+
+  // Tên file nhạc MP3 đặt cùng thư mục với file HTML:
+  nhac: "nhac-giang-sinh.mp3"
+};
+window.NOI_DUNG = NOI_DUNG;
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Pinyon+Script&family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
 <style>
@@ -278,7 +308,7 @@ body.reduced .deco *{animation:none!important}
 </svg>
 </div>
   <div class="ln" style="--i:0"><h1>Merry Christmas</h1></div>
-  <div class="ln" style="--i:1"><div class="to">DEAR: HEC</div></div>
+  <div class="ln" style="--i:1"><div class="to">DEAR: CHỊ BÉ </div></div>
   <div class="ln" style="--i:2"><h2>Giáng Sinh An Lành!</h2></div>
   <p>
     <span class="ln" style="--i:3;display:block">Mong mùa đông này, yêu thương và may mắn luôn bên mn,</span>
@@ -431,19 +461,26 @@ body.reduced .deco *{animation:none!important}
 </div>
 </div>
 <script>
-// đưa chữ trong noi-dung.js vào tấm thiệp
+// Hiển thị nội dung lấy từ PHẦN CHỈNH SỬA NỘI DUNG ở đầu file.
 (function () {
-  var N = window.NOI_DUNG; if (!N) return;
-  var card = document.getElementById('card'); if (!card) return;
-  var set = function (sel, txt) { var e = card.querySelector(sel); if (e && typeof txt === 'string') e.textContent = txt; };
+  const N = window.NOI_DUNG;
+  const card = document.getElementById('card');
+  if (!N || !card) return;
+
   if (typeof N.tenTab === 'string') document.title = N.tenTab;
-  set('h1', N.chuLon); set('.to', N.guiToi); set('h2', N.tieuDe);
+  if (typeof N.chuLon === 'string') card.querySelector('h1').textContent = N.chuLon;
+  if (typeof N.guiToi === 'string') card.querySelector('.to').textContent = N.guiToi;
+  if (typeof N.tieuDe === 'string') card.querySelector('h2').textContent = N.tieuDe;
+
   if (Array.isArray(N.loiChuc)) {
-    var p = card.querySelector('p'); if (!p) return; p.textContent = '';
-    N.loiChuc.forEach(function (line, i) {
-      var s = document.createElement('span');
-      s.className = 'ln'; s.style.cssText = '--i:' + (i + 3) + ';display:block'; s.textContent = line;
-      p.appendChild(s);
+    const p = card.querySelector('p');
+    p.textContent = '';
+    N.loiChuc.forEach((line, i) => {
+      const span = document.createElement('span');
+      span.className = 'ln';
+      span.style.cssText = '--i:' + (i + 3) + ';display:block';
+      span.textContent = line;
+      p.appendChild(span);
     });
   }
 })();
@@ -2084,6 +2121,7 @@ function replay() {
   card.classList.remove('show');
 }
 const $ = id => document.getElementById(id);
+// Các câu chúc này được sửa ở mục chucKhiMoQua trên đầu file HTML.
 const WISHES = (window.NOI_DUNG && Array.isArray(NOI_DUNG.chucKhiMoQua) && NOI_DUNG.chucKhiMoQua.length) ? NOI_DUNG.chucKhiMoQua
   : ['Chúc mn một mùa Giáng Sinh thật ấm áp bên người thương ✨', 'Mong mọi điều ước của mn sẽ thành hiện thực 🎄',
   'Bình an và hạnh phúc luôn ở bên mn 💖', 'Một mùa Noel như ý ❄️'];
